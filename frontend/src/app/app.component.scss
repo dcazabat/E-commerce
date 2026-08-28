@@ -1,0 +1,23 @@
+ion-split-pane {
+  --side-width: 280px;
+  --side-max-width: 320px;
+}
+
+ion-menu {
+  --width: 280px;
+
+  ion-list-header {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ion-color-danger);
+    margin-top: 8px;
+  }
+
+  ion-item {
+    font-size: 14px;
+  }
+
+  ion-icon {
+    color: var(--ion-color-danger);
+  }
+}

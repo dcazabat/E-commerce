@@ -1,0 +1,35 @@
+<ion-app>
+  <ion-split-pane contentId="main-content" when="md">
+    <ion-menu contentId="main-content">
+      <ion-header>
+        <ion-toolbar color="danger">
+          <ion-title>Ofertabol</ion-title>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content>
+        <ion-list>
+          <ion-item button (click)="irAInicio()">
+            <ion-icon name="home" slot="start"></ion-icon>
+            <ion-label>Inicio</ion-label>
+          </ion-item>
+          <ion-item button (click)="irATienda()">
+            <ion-icon name="storefront" slot="start"></ion-icon>
+            <ion-label>Tienda</ion-label>
+          </ion-item>
+
+          <ion-list-header>
+            <ion-label>Categorías</ion-label>
+          </ion-list-header>
+          @for (categoria of categorias(); track categoria.id) {
+            <ion-item button (click)="irACategoria(categoria.nombre)">
+              <ion-icon name="pricetag" slot="start"></ion-icon>
+              <ion-label>{{ categoria.nombre }}</ion-label>
+            </ion-item>
+          }
+        </ion-list>
+      </ion-content>
+    </ion-menu>
+
+    <ion-router-outlet id="main-content"></ion-router-outlet>
+  </ion-split-pane>
+</ion-app>

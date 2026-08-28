@@ -1,0 +1,46 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Tienda</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="search-bar">
+    <ion-searchbar
+      [ngModel]="busqueda()"
+      (ngModelChange)="busqueda.set($event)"
+      placeholder="Buscar productos..."
+      (ionInput)="onBuscar()"
+      debounce="400"
+    ></ion-searchbar>
+  </div>
+
+  @if (cargando()) {
+    <div class="loading-box">
+      <ion-spinner name="crescent" color="danger"></ion-spinner>
+    </div>
+  }
+
+  @if (!cargando() && productos().length === 0) {
+    <div class="empty-box">
+      <ion-icon name="sad-outline" size="large" color="medium"></ion-icon>
+      <p>No se encontraron productos</p>
+      <ion-button size="small" fill="outline" (click)="limpiarFiltro()">Limpiar filtros</ion-button>
+    </div>
+  }
+
+  @if (!cargando() && productos().length > 0) {
+    <ion-grid>
+      <ion-row>
+        @for (producto of productos(); track producto.codigo) {
+          <ion-col size="2.4">
+            <app-product-card [producto]="producto"></app-product-card>
+          </ion-col>
+        }
+      </ion-row>
+    </ion-grid>
+  }
+</ion-content>

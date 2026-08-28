@@ -1,0 +1,107 @@
+[
+  {
+    "id": "2351",
+    "nombre": "AUDIO Y SMART WATCH ",
+    "activa": true
+  },
+  {
+    "id": "2358",
+    "nombre": "BELLEZA Y CUIDADO PERSONAL",
+    "activa": true
+  },
+  {
+    "id": "2359",
+    "nombre": "DEPORTES Y FITNESS",
+    "activa": true
+  },
+  {
+    "id": "2360",
+    "nombre": "HOGAR",
+    "activa": true
+  },
+  {
+    "id": "2361",
+    "nombre": "GADGETS Y TENDENCIAS ",
+    "activa": true
+  },
+  {
+    "id": "2363",
+    "nombre": "PARLANTES",
+    "activa": true
+  },
+  {
+    "id": "2443",
+    "nombre": "TECNOLOGIA",
+    "activa": true
+  },
+  {
+    "id": "2453",
+    "nombre": "OFERTAS INVENCIBLES",
+    "activa": true
+  },
+  {
+    "id": "2455",
+    "nombre": "TERMOS",
+    "activa": true
+  },
+  {
+    "id": "2456",
+    "nombre": "MORRALES",
+    "activa": true
+  },
+  {
+    "id": "2536",
+    "nombre": "MASCOTA",
+    "activa": true
+  },
+  {
+    "id": "2570",
+    "nombre": "ILUMINACION",
+    "activa": true
+  },
+  {
+    "id": "2604",
+    "nombre": "HERRAMIENTAS",
+    "activa": true
+  },
+  {
+    "id": "2612",
+    "nombre": "SOLO POR 48H ",
+    "activa": true
+  },
+  {
+    "id": "2634",
+    "nombre": "VARIOS",
+    "activa": true
+  },
+  {
+    "id": "2637",
+    "nombre": "ELECTRODOMESTICOS ",
+    "activa": true
+  },
+  {
+    "id": "2639",
+    "nombre": "BEBÉS",
+    "activa": true
+  },
+  {
+    "id": "2640",
+    "nombre": "PELUCHES ",
+    "activa": true
+  },
+  {
+    "id": "2665",
+    "nombre": "OFERTA FLASH",
+    "activa": true
+  },
+  {
+    "id": "2671",
+    "nombre": "AGOSTIX",
+    "activa": true
+  },
+  {
+    "id": "2675",
+    "nombre": "JUGUETERIA 2026",
+    "activa": true
+  }
+]

@@ -1,0 +1,36 @@
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar color="danger">
+      <ion-title size="large">Ofertabol</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="banner">
+    <h2>¡Ofertas increíbles!</h2>
+    <p>Descuentos de hasta el 50% en tecnología y hogar</p>
+    <ion-button color="light" (click)="verTienda()">Ver ofertas</ion-button>
+  </div>
+
+  <div class="section-title">
+    <h3>Destacados</h3>
+    <ion-button size="small" fill="clear" (click)="verTienda()">Ver todos</ion-button>
+  </div>
+
+  @if (cargando()) {
+    <div class="loading-box">
+      <ion-spinner name="crescent" color="danger"></ion-spinner>
+    </div>
+  }
+
+  @if (!cargando()) {
+    <ion-grid>
+      <ion-row>
+        @for (producto of destacados(); track producto.codigo) {
+          <ion-col size="2.4">
+            <app-product-card [producto]="producto"></app-product-card>
+          </ion-col>
+        }
+      </ion-row>
+    </ion-grid>
+  }
+</ion-content>

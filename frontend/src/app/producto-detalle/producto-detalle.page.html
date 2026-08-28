@@ -1,0 +1,67 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tienda"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalle</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  @if (cargando()) {
+    <div class="loading-box">
+      <ion-spinner name="crescent" color="danger"></ion-spinner>
+    </div>
+  }
+
+  @if (error() && !cargando()) {
+    <div class="error-box">
+      <ion-icon name="alert-circle-outline" size="large" color="danger"></ion-icon>
+      <p>No se pudo cargar el producto</p>
+    </div>
+  }
+
+  @if (producto() && !cargando()) {
+    <div class="product-image">
+      <img class="product-img" [src]="producto()!.imagen" alt="{{ producto()!.nombre }}" loading="lazy" />
+      @if (descuentoPorcentaje > 0) {
+        <ion-badge color="danger" class="discount-badge">-{{ descuentoPorcentaje }}%</ion-badge>
+      }
+    </div>
+
+    <div class="detail-content">
+      <ion-chip color="medium" class="categoria-chip">
+        <ion-label>{{ producto()!.categoria }}</ion-label>
+      </ion-chip>
+
+      <h1 class="product-name">{{ producto()!.nombre }}</h1>
+
+      <div class="price-section">
+        @if (producto()!.precioAnterior) {
+          <p class="price-old">${{ producto()!.precioAnterior | number }}</p>
+        }
+        <p class="price">${{ (producto()!.precio || producto()!.precioNormal) | number }}</p>
+      </div>
+
+      <div class="stock-info" [class.out]="producto()!.stock <= 0">
+        <ion-icon [name]="producto()!.stock > 0 ? 'checkmark-circle' : 'close-circle'"></ion-icon>
+        <span>{{ producto()!.stock > 0 ? 'Disponible (' + producto()!.stock + ' unidades)' : 'Agotado' }}</span>
+      </div>
+
+      <div class="description">
+        <h3>Descripción</h3>
+        <p>{{ producto()!.descripcion }}</p>
+      </div>
+
+      <ion-button
+        expand="block"
+        color="danger"
+        (click)="agregarAlCarrito()"
+        [disabled]="producto()!.stock <= 0"
+      >
+        <ion-icon name="cart" slot="start"></ion-icon>
+        Agregar al carrito
+      </ion-button>
+    </div>
+  }
+</ion-content>

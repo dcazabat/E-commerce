@@ -1,0 +1,15 @@
+<ion-card class="product-card" (click)="verDetalle()">
+  <div class="product-image-container">
+    <img class="product-img" [src]="producto.imagen" alt="{{ producto.nombre }}" loading="lazy" />
+    @if (descuentoPorcentaje > 0) {
+      <ion-badge color="danger" class="discount-badge">-{{ descuentoPorcentaje }}%</ion-badge>
+    }
+  </div>
+  <ion-card-content>
+    <p class="product-name">{{ producto.nombre }}</p>
+    @if (producto.precioAnterior) {
+      <p class="product-price-old">${{ producto.precioAnterior | number }}</p>
+    }
+    <p class="product-price">${{ (producto.precio || producto.precioNormal) | number }}</p>
+  </ion-card-content>
+</ion-card>
